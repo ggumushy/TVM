@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDP — AI-Powered Financial Calculator</title>
+  <style>
+    :root{
+      --color-text-primary:#111827;
+      --color-text-secondary:#4b5563;
+      --color-text-tertiary:#6b7280;
+      --color-text-link:#2563eb;
+      --color-text-on-brand:#ffffff;
+
+      --color-bg-page:#f8fafc;
+      --color-bg-surface:#ffffff;
+      --color-bg-subtle:#eef2ff;
+
+      --color-brand-primary:#2563eb;
+      --color-brand-secondary:#3b82f6;
+
+      --color-border-default:#d1d5db;
+      --color-border-strong:#2563eb;
+      --color-border-subtle:#e5e7eb;
+      --color-border-error:#ef4444;
+      --color-border-success:#10b981;
+
+      --color-success:#10b981;
+      --color-warning:#f59e0b;
+      --color-error:#ef4444;
+      --color-info:#3b82f6;
+
+      --text-h1:36px;
+      --text-h2:28px;
+      --text-h3:22px;
+      --text-h4:18px;
+      --text-body:16px;
+      --text-small:14px;
+      --text-caption:12px;
+
+      --space-4:4px;
+      --space-8:8px;
+      --space-12:12px;
+      --space-16:16px;
+      --space-20:20px;
+      --space-24:24px;
+      --space-32:32px;
+      --space-48:48px;
+
+      --radius-4:4px;
+      --radius-8:8px;
+      --radius-12:12px;
+
+      --shadow-sm:0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md:0 4px 6px rgba(0,0,0,0.07);
+      --shadow-lg:0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--color-bg-page);
+      color:var(--color-text-primary);
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:var(--space-16);
+      padding:var(--space-24);
+      background:linear-gradient(135deg,var(--color-bg-surface),var(--color-bg-subtle));
+      border:1px solid var(--color-border-default);
+      border-radius:var(--radius-12);
+      box-shadow:var(--shadow-sm);
+      margin-bottom:var(--space-20);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:var(--space-12);
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:14px;
+      background:var(--color-brand-primary);
+      color:var(--color-text-on-brand);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-size:22px;
+      letter-spacing:.5px;
+    }
+
+    h1{
+      margin:0;
+      font-size:var(--text-h2);
+      line-height:1.2;
+    }
+
+    .sub{
+      color:var(--color-text-secondary);
+      font-size:var(--text-body);
+      line-height:1.6;
+    }
+
+    .chips{
+      display:flex;
+      gap:var(--space-8);
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--color-bg-surface);
+      border:1px solid var(--color-border-default);
+      font-size:var(--text-small);
+      color:var(--color-text-secondary);
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:var(--space-16);
+    }
+
+    .panel{
+      background:var(--color-bg-surface);
+      border:1px solid var(--color-border-default);
+      border-radius:var(--radius-12);
+      padding:var(--space-20);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .panel h2{
+      margin:0 0 var(--space-8) 0;
+      font-size:var(--text-h4);
+    }
+
+    .panel p{
+      margin:0 0 var(--space-16) 0;
+      color:var(--color-text-secondary);
+      font-size:var(--text-small);
+      line-height:1.5;
+    }
+
+    .control{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom:var(--space-12);
+    }
+
+    label{
+      font-size:var(--text-small);
+      color:var(--color-text-secondary);
+      font-weight:600;
+    }
+
+    input,select,textarea{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid var(--color-border-default);
+      border-radius:var(--radius-8);
+      background:#fff;
+      color:var(--color-text-primary);
+      font-size:var(--text-body);
+    }
+
+    textarea{
+      min-height:88px;
+      resize:vertical;
+    }
+
+    input:focus,select:focus,textarea:focus{
+      outline:none;
+      border-color:var(--color-border-strong);
+      box-shadow:0 0 0 3px rgba(37,99,235,.12);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:var(--space-12);
+    }
+
+    .actions{
+      display:flex;
+      gap:var(--space-12);
+      flex-wrap:wrap;
+      margin-top:var(--space-8);
+    }
+
+    button{
+      min-height:44px;
+      padding:12px 16px;
+      border:none;
+      border-radius:var(--radius-8);
+      font-weight:700;
+      font-size:var(--text-small);
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    button:hover{transform:translateY(-1px)}
+
+    .primary{
+      background:var(--color-brand-primary);
+      color:var(--color-text-on-brand);
+    }
+
+    .secondary{
+      background:#f3f4f6;
+      color:var(--color-text-primary);
+      border:1px solid var(--color-border-default);
+    }
+
+    .resultbox{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:var(--space-12);
+      margin-bottom:var(--space-16);
+    }
+
+    .metric{
+      padding:var(--space-16);
+      border:1px solid var(--color-border-default);
+      border-radius:var(--radius-12);
+      background:#f9fafb;
+    }
+
+    .metric small{
+      display:block;
+      color:var(--color-text-secondary);
+      margin-bottom:6px;
+    }
+
+    .metric strong{
+      font-size:var(--text-h4);
+      line-height:1.2;
+    }
+
+    .formula,.notes{
+      padding:var(--space-16);
+      border-radius:var(--radius-12);
+      background:#f9fafb;
+      border:1px solid var(--color-border-default);
+    }
+
+    .formula code{
+      font-size:var(--text-small);
+      white-space:pre-wrap;
+      color:var(--color-text-primary);
+      font-family:Consolas, monospace;
+    }
+
+    .notes ul{
+      margin:8px 0 0 18px;
+      padding:0;
+      color:var(--color-text-secondary);
+    }
+
+    .foot{
+      margin-top:var(--space-16);
+      font-size:var(--text-caption);
+      color:var(--color-text-tertiary);
+    }
+
+    .minihead{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:var(--space-12);
+      margin-bottom:var(--space-12);
+    }
+
+    .badge{
+      font-size:var(--text-caption);
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(37,99,235,.1);
+      color:var(--color-brand-primary);
+      font-weight:700;
+    }
+
+    @media (max-width: 840px){
+      .layout,.grid,.resultbox{
+        grid-template-columns:1fr;
+      }
+      .container{padding:16px}
+      .hero{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="brand">
+        <div class="logo">FDP</div>
+        <div>
+          <h1>FDP — AI in Finance</h1>
+          <div class="sub">
+            AI-powered Financial Calculator Suite with planning, valuation, investing,
+            and loan tools in one interface.
+          </div>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">FD Calculator</span>
+        <span class="chip">SIP & SWP</span>
+        <span class="chip">Loans & EMI</span>
+        <span class="chip">Valuation & Risk</span>
+        <span class="chip">Retirement & Goal Planning</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="minihead">
+          <h2>Calculator Workspace</h2>
+          <span class="badge">18 Calculators</span>
+        </div>
+
+        <p>
+          Select a calculator, enter assumptions, and instantly compute outputs
+          for personal finance and corporate finance decisions.
+        </p>
+
+        <div class="control">
+          <label for="calcSelect">Calculator Type</label>
+          <select id="calcSelect"></select>
+        </div>
+
+        <div id="formArea"></div>
+
+        <div class="actions">
+          <button class="primary" id="calcBtn">Calculate</button>
+          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="secondary" id="explainBtn">Explain Result</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Results</h2>
+        <p>Outputs update based on your selected model and assumptions.</p>
+        <div id="resultArea">
+          <div class="formula"><code>Choose a calculator to begin.</code></div>
+        </div>
+        <div class="foot">
+          Prototype website concept for FDP branding. You can extend this into a
+          full production website with authentication, saved scenarios, charts,
+          and AI advisory flows.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const fmtMoney = v => isFinite(v)
+      ? new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          maximumFractionDigits: 2
+        }).format(v)
+      : '—';
+
+    const fmtPct = v => isFinite(v) ? `${v.toFixed(2)}%` : '—';
+    const fmtNum = v => isFinite(v)
+      ? new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(v)
+      : '—';
+
+    const toNum = id => parseFloat(document.getElementById(id)?.value || 0);
+
+    const erf = x => {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592,
+            a2 = -0.284496736,
+            a3 = 1.421413741,
+            a4 = -1.453152027,
+            a5 = 1.061405429,
+            p  = 0.3275911;
+      const t = 1 / (1 + p * x);
+      const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    };
+
+    const normalCDF = x => 0.5 * (1 + erf(x / Math.sqrt(2)));
+
+    const loanEMI = (P, annual, years) => {
+      const i = annual / 12 / 100;
+      const n = years * 12;
+      const emi = i === 0 ? P / n : P * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1);
+      return { emi, total: emi * n, interest: emi * n - P, months: n };
+    };
+
+    const futureValueSIP = (m, annual, years) => {
+      const i = annual / 12 / 100;
+      const n = years * 12;
+      if (i === 0) return m * n;
+      return m * (((Math.pow(1 + i, n) - 1) / i) * (1 + i));
+    };
+
+    const configs = {
+      fd: {
+        label: 'FD Calculator',
+        fields: [
+          ['principal', 'Deposit amount', 100000],
+          ['rate', 'Annual interest rate (%)', 7],
+          ['years', 'Tenure (years)', 3],
+          ['freq', 'Compounding per year', 4]
+        ],
+        calc: () => {
+          const P = toNum('principal'),
+                r = toNum('rate') / 100,
+                n = toNum('freq'),
+                t = toNum('years');
+          const maturity = P * Math.pow(1 + r / n, n * t);
+          const interest = maturity - P;
+          return {
+            metrics: [
+              ['Maturity Value', fmtMoney(maturity)],
+              ['Interest Earned', fmtMoney(interest)]
+            ],
+            formula: 'A = P(1 + r/n)^(nt)',
+            notes: [
+              'Quarterly compounding is common for fixed deposits.',
+              'Effective yield rises with compounding frequency.'
+            ]
+          };
+        }
+      },
+
+      sip: {
+        label: 'SIP Calculator',
+        fields: [
+          ['monthly', 'Monthly investment', 10000],
+          ['rate', 'Expected annual return (%)', 12],
+          ['years', 'Investment period (years)', 15]
+        ],
+        calc: () => {
+          const m = toNum('monthly'),
+                r = toNum('rate'),
+                y = toNum('years');
+          const fv = futureValueSIP(m, r, y);
+          const invested = m * y * 12;
+          return {
+            metrics: [
+              ['Future Value', fmtMoney(fv)],
+              ['Wealth Gained', fmtMoney(fv - invested)]
+            ],
+            formula: 'FV = M × [((1+i)^n − 1)/i] × (1+i)',
+            notes: [
+              'Assumes monthly SIP with monthly compounding.',
+              'Actual market returns vary.'
+            ]
+          };
+        }
+      },
+
+      emi: {
+        label: 'EMI Calculator',
+        fields: [
+          ['principal', 'Loan amount', 500000],
+          ['rate', 'Annual interest rate (%)', 10],
+          ['years', 'Tenure (years)', 5]
+        ],
+        calc: () => {
+          const x = loanEMI(toNum('principal'), toNum('rate'), toNum('years'));
+          return {
+            metrics: [
+              ['Monthly EMI', fmtMoney(x.emi)],
+              ['Total Interest', fmtMoney(x.interest)]
+            ],
+            formula: 'EMI = P×i×(1+i)^n / ((1+i)^n − 1)',
+            notes: [
+              'Same engine used for home, car, and personal loan calculators.',
+              'Tenure is assumed in years.'
+            ]
+          };
+        }
+      },
+
+      home: {
+        label: 'Home Loan Calculator',
+        fields: [
+          ['principal', 'Home loan amount', 5000000],
+          ['rate', 'Annual interest rate (%)', 8.5],
+          ['years', 'Tenure (years)', 20]
+        ],
+        calc: () => {
+          const x = loanEMI(toNum('principal'), toNum('rate'), toNum('years'));
+          return {
+            metrics: [
+              ['Monthly EMI', fmtMoney(x.emi)],
+              ['Total Repayment', fmtMoney(x.total)]
+            ],
+            formula: 'Standard reducing-balance EMI model',
+            notes: ['Useful for affordability and repayment planning.']
+          };
+        }
+      },
+
+      car: {
+        label: 'Car Loan Calculator',
+        fields: [
+          ['principal', 'Car loan amount', 800000],
+          ['rate', 'Annual interest rate (%)', 9],
+          ['years', 'Tenure (years)', 7]
+        ],
+        calc: () => {
+          const x = loanEMI(toNum('principal'), toNum('rate'), toNum('years'));
+          return {
+            metrics: [
+              ['Monthly EMI', fmtMoney(x.emi)],
+              ['Interest Cost', fmtMoney(x.interest)]
+            ],
+            formula: 'Standard reducing-balance EMI model',
+            notes: ['You can add down payment and residual value in a future version.']
+          };
+        }
+      },
+
+      personal: {
+        label: 'Personal Loan Calculator',
+        fields: [
+          ['principal', 'Personal loan amount', 300000],
+          ['rate', 'Annual interest rate (%)', 14],
+          ['years', 'Tenure (years)', 3]
+        ],
+        calc: () => {
+          const x = loanEMI(toNum('principal'), toNum('rate'), toNum('years'));
+          return {
+            metrics: [
+              ['Monthly EMI', fmtMoney(x.emi)],
+              ['Total Repayment', fmtMoney(x.total)]
+            ],
+            formula: 'Standard reducing-balance EMI model',
+            notes: ['Personal loans usually carry higher APR than secured loans.']
+          };
+        }
+      },
+
+      retirement: {
+        label: 'Retirement Calculator',
+        fields: [
+          ['monthlyExpense', 'Monthly expense today', 50000],
+          ['inflation', 'Inflation (%)', 6],
+          ['retYears', 'Years to retirement', 25],
+          ['postReturn', 'Post-retirement return (%)', 8],
+          ['lifeAfter', 'Years in retirement', 25]
+        ],
+        calc: () => {
+          const exp0 = toNum('monthlyExpense') * 12;
+          const inf = toNum('inflation') / 100;
+          const yrs = toNum('retYears');
+          const post = toNum('postReturn') / 100;
+          const life = toNum('lifeAfter');
+          const firstYear = exp0 * Math.pow(1 + inf, yrs);
+          const real = (1 + post) / (1 + inf) - 1;
+          const corpus = Math.abs(real) < 1e-9
+            ? firstYear * life
+            : firstYear * (1 - Math.pow(1 + real, -life)) / real;
+
+          return {
+            metrics: [
+              ['Expense at Retirement', fmtMoney(firstYear)],
+              ['Corpus Needed', fmtMoney(corpus)]
+            ],
+            formula: 'Retirement corpus = PV of inflation-adjusted retirement expenses',
+            notes: [
+              'Uses real return after adjusting post-retirement return for inflation.',
+              'A SIP bridge can be added later to estimate monthly savings needed.'
+            ]
+          };
+        }
+      },
+
+      swp: {
+        label: 'SWP Calculator',
+        fields: [
+          ['corpus', 'Starting corpus', 3000000],
+          ['withdrawal', 'Monthly withdrawal', 30000],
+          ['rate', 'Annual return (%)', 9],
+          ['years', 'Withdrawal period (years)', 15]
+        ],
+        calc: () => {
+          const P = toNum('corpus'),
+                W = toNum('withdrawal'),
+                i = toNum('rate') / 12 / 100,
+                n = toNum('years') * 12;
+          const ending = i === 0
+            ? P - W * n
+            : P * Math.pow(1 + i, n) - W * ((Math.pow(1 + i, n) - 1) / i);
+
+          return {
+            metrics: [
+              ['Ending Balance', fmtMoney(ending)],
+              ['Total Withdrawn', fmtMoney(W * n)]
+            ],
+            formula: 'FV = P(1+i)^n − W[(1+i)^n − 1]/i',
+            notes: [
+              'Negative ending balance means the corpus gets exhausted before the chosen horizon.'
+            ]
+          };
+        }
+      },
+
+      goal: {
+        label: 'Goal Planner',
+        fields: [
+          ['goalCost', 'Goal cost today', 2000000],
+          ['inflation', 'Goal inflation (%)', 7],
+          ['years', 'Years to goal', 12],
+          ['return', 'Expected annual return (%)', 12]
+        ],
+        calc: () => {
+          const cost = toNum('goalCost'),
+                inf = toNum('inflation') / 100,
+                y = toNum('years'),
+                ret = toNum('return');
+          const future = cost * Math.pow(1 + inf, y);
+          const sipUnit = futureValueSIP(1, ret, y);
+          const monthlyNeeded = sipUnit === 0 ? 0 : future / sipUnit;
+
+          return {
+            metrics: [
+              ['Future Goal Cost', fmtMoney(future)],
+              ['Required Monthly SIP', fmtMoney(monthlyNeeded)]
+            ],
+            formula: 'Future cost inflation + reverse SIP formula',
+            notes: [
+              'Useful for education, travel, wedding, or down payment planning.'
+            ]
+          };
+        }
+      },
+
+      inflation: {
+        label: 'Inflation Calculator',
+        fields: [
+          ['amount', 'Current amount', 100000],
+          ['inflation', 'Inflation rate (%)', 6],
+          ['years', 'Years', 10]
+        ],
+        calc: () => {
+          const a = toNum('amount'),
+                i = toNum('inflation') / 100,
+                y = toNum('years');
+          const future = a * Math.pow(1 + i, y);
+          const real = a / Math.pow(1 + i, y);
+
+          return {
+            metrics: [
+              ['Future Cost', fmtMoney(future)],
+              ['Present Purchasing Power', fmtMoney(real)]
+            ],
+            formula: 'Future = PV(1+i)^n, Real = PV/(1+i)^n',
+            notes: ['Shows how inflation erodes purchasing power over time.']
+          };
+        }
+      },
+
+      ci: {
+        label: 'Compound Interest Calculator',
+        fields: [
+          ['principal', 'Initial principal', 150000],
+          ['rate', 'Annual interest rate (%)', 10],
+          ['years', 'Years', 10],
+          ['freq', 'Compounding per year', 12]
+        ],
+        calc: () => {
+          const P = toNum('principal'),
+                r = toNum('rate') / 100,
+                t = toNum('years'),
+                f = toNum('freq');
+          const fv = P * Math.pow(1 + r / f, f * t);
+
+          return {
+            metrics: [
+              ['Future Value', fmtMoney(fv)],
+              ['Compound Gain', fmtMoney(fv - P)]
+            ],
+            formula: 'A = P(1 + r/m)^(mt)',
+            notes: [
+              'Use 12 for monthly compounding, 4 for quarterly, 1 for annual.'
+            ]
+          };
+        }
+      },
+
+      npv: {
+        label: 'NPV Calculator',
+        fields: [
+          ['initial', 'Initial investment', 500000],
+          ['discount', 'Discount rate (%)', 12],
+          ['cashflows', 'Cash flows by year', '150000,180000,220000,250000']
+        ],
+        calc: () => {
+          const init = toNum('initial');
+          const r = toNum('discount') / 100;
+          const cfs = (document.getElementById('cashflows').value || '')
+            .split(',')
+            .map(s => parseFloat(s.trim()))
+            .filter(v => !isNaN(v));
+
+          let npv = -init;
+          cfs.forEach((cf, idx) => npv += cf / Math.pow(1 + r, idx + 1));
+
+          return {
+            metrics: [
+              ['Net Present Value', fmtMoney(npv)],
+              ['Years Modeled', String(cfs.length)]
+            ],
+            formula: 'NPV = Σ CF_t/(1+r)^t − Initial Investment',
+            notes: [
+              'Positive NPV indicates value creation under the selected discount rate.'
+            ]
+          };
+        }
+      },
+
+      irr: {
+        label: 'IRR Calculator',
+        fields: [
+          ['initial', 'Initial investment', 500000],
+          ['cashflows', 'Cash flows by year', '150000,180000,220000,250000']
+        ],
+        calc: () => {
+          const init = toNum('initial');
+          const cfs = [
+            -init,
+            ...(document.getElementById('cashflows').value || '')
+              .split(',')
+              .map(s => parseFloat(s.trim()))
+              .filter(v => !isNaN(v))
+          ];
+
+          let rate = 0.15;
+          for (let k = 0; k < 100; k++) {
+            let f = 0, df = 0;
+            for (let t = 0; t < cfs.length; t++) {
+              f += cfs[t] / Math.pow(1 + rate, t);
+              if (t > 0) df += -t * cfs[t] / Math.pow(1 + rate, t + 1);
+            }
+            const next = rate - f / df;
+            if (!isFinite(next)) break;
+            if (Math.abs(next - rate) < 1e-7) {
+              rate = next;
+              break;
+            }
+            rate = next;
+          }
+
+          return {
+            metrics: [
+              ['Internal Rate of Return', fmtPct(rate * 100)],
+              ['Years Modeled', String(cfs.length - 1)]
+            ],
+            formula: 'IRR solves NPV = 0',
+            notes: [
+              'Newton-Raphson method is used numerically.',
+              'Multiple IRRs may exist for non-conventional cash flows.'
+            ]
+          };
+        }
+      },
+
+      bond: {
+        label: 'Bond Valuation Calculator',
+        fields: [
+          ['face', 'Face value', 1000],
+          ['coupon', 'Coupon rate (%)', 7],
+          ['ytm', 'Yield to maturity (%)', 8],
+          ['years', 'Years to maturity', 10],
+          ['freq', 'Payments per year', 2]
+        ],
+        calc: () => {
+          const F = toNum('face'),
+                c = toNum('coupon') / 100,
+                y = toNum('ytm') / 100,
+                n = toNum('years'),
+                m = toNum('freq');
+          const cp = F * c / m;
+          const periods = n * m;
+          const rate = y / m;
+          let price = 0;
+
+          for (let t = 1; t <= periods; t++) {
+            price += cp / Math.pow(1 + rate, t);
+          }
+          price += F / Math.pow(1 + rate, periods);
+
+          return {
+            metrics: [
+              ['Bond Price', fmtMoney(price)],
+              ['Annual Coupon', fmtMoney(F * c)]
+            ],
+            formula: 'Price = PV(coupons) + PV(face value)',
+            notes: [
+              'If coupon rate is below YTM, bond trades at a discount.'
+            ]
+          };
+        }
+      },
+
+      portfolio: {
+        label: 'Portfolio Risk & Return Calculator',
+        fields: [
+          ['w1', 'Asset 1 weight (%)', 60],
+          ['r1', 'Asset 1 expected return (%)', 12],
+          ['s1', 'Asset 1 volatility (%)', 18],
+          ['w2', 'Asset 2 weight (%)', 40],
+          ['r2', 'Asset 2 expected return (%)', 8],
+          ['s2', 'Asset 2 volatility (%)', 10],
+          ['corr', 'Correlation (-1 to 1)', 0.25]
+        ],
+        calc: () => {
+          const w1 = toNum('w1') / 100,
+                w2 = toNum('w2') / 100,
+                r1 = toNum('r1'),
+                r2 = toNum('r2'),
+                s1 = toNum('s1') / 100,
+                s2 = toNum('s2') / 100,
+                c = toNum('corr');
+
+          const ret = w1 * r1 + w2 * r2;
+          const varp = w1*w1*s1*s1 + w2*w2*s2*s2 + 2*w1*w2*s1*s2*c;
+          const risk = Math.sqrt(varp) * 100;
+
+          return {
+            metrics: [
+              ['Expected Return', fmtPct(ret)],
+              ['Portfolio Volatility', fmtPct(risk)]
+            ],
+            formula: 'σp² = w1²σ1² + w2²σ2² + 2w1w2σ1σ2ρ12',
+            notes: ['This version models a 2-asset portfolio for clarity.']
+          };
+        }
+      },
+
+      capm: {
+        label: 'CAPM Calculator',
+        fields: [
+          ['rf', 'Risk-free rate (%)', 7],
+          ['beta', 'Beta', 1.15],
+          ['market', 'Expected market return (%)', 13]
+        ],
+        calc: () => {
+          const rf = toNum('rf'),
+                b = toNum('beta'),
+                m = toNum('market');
+          const er = rf + b * (m - rf);
+
+          return {
+            metrics: [
+              ['Expected Return', fmtPct(er)],
+              ['Market Risk Premium', fmtPct(m - rf)]
+            ],
+            formula: 'E(Ri) = Rf + βi(E(Rm) − Rf)',
+            notes: ['Useful for cost of equity estimates and relative pricing.']
+          };
+        }
+      },
+
+      bs: {
+        label: 'Black-Scholes Option Pricing Calculator',
+        fields: [
+          ['spot', 'Spot price', 100],
+          ['strike', 'Strike price', 105],
+          ['rate', 'Risk-free rate (%)', 6],
+          ['vol', 'Volatility (%)', 25],
+          ['time', 'Time to expiry (years)', 1],
+          ['otype', 'Option type (call/put)', 'call']
+        ],
+        calc: () => {
+          const S = toNum('spot'),
+                K = toNum('strike'),
+                r = toNum('rate') / 100,
+                s = toNum('vol') / 100,
+                T = toNum('time');
+
+          const d1 = (Math.log(S / K) + (r + s*s/2) * T) / (s * Math.sqrt(T));
+          const d2 = d1 - s * Math.sqrt(T);
+          const call = S * normalCDF(d1) - K * Math.exp(-r * T) * normalCDF(d2);
+          const put = K * Math.exp(-r * T) * normalCDF(-d2) - S * normalCDF(-d1);
+          const type = (document.getElementById('otype').value || 'call').toLowerCase();
+          const price = type === 'put' ? put : call;
+
+          return {
+            metrics: [
+              ['Option Price', fmtMoney(price)],
+              ['d1 / d2', `${d1.toFixed(3)} / ${d2.toFixed(3)}`]
+            ],
+            formula: 'Call = SN(d1) − Ke^(−rT)N(d2)',
+            notes: ['European option pricing model with constant volatility assumption.']
+          };
+        }
+      },
+
+      wacc: {
+        label: 'WACC Calculator',
+        fields: [
+          ['equity', 'Market value of equity', 10000000],
+          ['debt', 'Market value of debt', 4000000],
+          ['ce', 'Cost of equity (%)', 14],
+          ['cd', 'Pre-tax cost of debt (%)', 9],
+          ['tax', 'Tax rate (%)', 25]
+        ],
+        calc: () => {
+          const E = toNum('equity'),
+                D = toNum('debt'),
+                Re = toNum('ce'),
+                Rd = toNum('cd'),
+                T = toNum('tax');
+          const V = E + D;
+          const wacc = (E / V) * Re + (D / V) * Rd * (1 - T / 100);
+
+          return {
+            metrics: [
+              ['WACC', fmtPct(wacc)],
+              ['Capital Mix', `${((E/V)*100).toFixed(1)}% equity / ${((D/V)*100).toFixed(1)}% debt`]
+            ],
+            formula: 'WACC = (E/V)Re + (D/V)Rd(1−T)',
+            notes: ['Often used as discount rate in DCF valuation.']
+          };
+        }
+      },
+
+      dcf: {
+        label: 'DCF Valuation Calculator',
+        fields: [
+          ['fcf', 'Current annual free cash flow', 2000000],
+          ['growth', 'FCF growth (%)', 10],
+          ['wacc', 'Discount rate / WACC (%)', 12],
+          ['tg', 'Terminal growth (%)', 4],
+          ['years', 'Forecast years', 5]
+        ],
+        calc: () => {
+          const fcf = toNum('fcf'),
+                g = toNum('growth') / 100,
+                w = toNum('wacc') / 100,
+                tg = toNum('tg') / 100,
+                n = toNum('years');
+
+          let pv = 0;
+          let last = fcf;
+
+          for (let i = 1; i <= n; i++) {
+            last = last * (1 + g);
+            pv += last / Math.pow(1 + w, i);
+          }
+
+          const tv = (last * (1 + tg)) / (w - tg);
+          const pvTv = tv / Math.pow(1 + w, n);
+          const total = pv + pvTv;
+
+          return {
+            metrics: [
+              ['Enterprise Value', fmtMoney(total)],
+              ['PV of Terminal Value', fmtMoney(pvTv)]
+            ],
+            formula: 'Value = PV(forecast FCFs) + PV(terminal value)',
+            notes: [
+              'Ensure WACC is greater than terminal growth.',
+              'Net debt adjustments can convert enterprise value to equity value.'
+            ]
+          };
+        }
+      }
+    };
+
+    const calcSelect = document.getElementById('calcSelect');
+
+    Object.entries(configs).forEach(([key, cfg]) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = cfg.label;
+      calcSelect.appendChild(opt);
+    });
+
+    function renderForm() {
+      const cfg = configs[calcSelect.value];
+      const wrap = document.getElementById('formArea');
+
+      const html = `
+        <div class="grid">
+          ${cfg.fields.map(([id, label, val]) => `
+            <div class="control">
+              <label for="${id}">${label}</label>
+              ${
+                id === 'cashflows'
+                  ? `<textarea id="${id}">${val}</textarea>`
+                  : id === 'otype'
+                  ? `<select id="${id}">
+                      <option value="call">Call</option>
+                      <option value="put">Put</option>
+                    </select>`
+                  : `<input id="${id}" value="${val}" type="${typeof val === 'number' ? 'number' : 'text'}" step="any" />`
+              }
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      wrap.innerHTML = html;
+    }
+
+    function renderResults(result) {
+      const area = document.getElementById('resultArea');
+      area.innerHTML = `
+        <div class="resultbox">
+          ${result.metrics.map(([k, v]) => `
+            <div class="metric">
+              <small>${k}</small>
+              <strong>${v}</strong>
+            </div>
+          `).join('')}
+        </div>
+        <div class="formula">
+          <small style="display:block;color:var(--color-text-secondary);margin-bottom:8px">Formula</small>
+          <code>${result.formula}</code>
+        </div>
+        <div style="height:12px"></div>
+        <div class="notes">
+          <small style="display:block;color:var(--color-text-secondary);margin-bottom:8px">Notes</small>
+          <ul>${result.notes.map(n => `<li>${n}</li>`).join('')}</ul>
+        </div>
+      `;
+    }
+
+    function calculate() {
+      try {
+        renderResults(configs[calcSelect.value].calc());
+      } catch (e) {
+        renderResults({
+          metrics: [['Error', 'Check inputs']],
+          formula: 'Invalid input set',
+          notes: [e.message]
+        });
+      }
+    }
+
+    document.getElementById('calcBtn').onclick = calculate;
+    document.getElementById('resetBtn').onclick = () => {
+      renderForm();
+      calculate();
+    };
+    document.getElementById('explainBtn').onclick = () => {
+      const type = configs[calcSelect.value].label;
+      alert(`This is the ${type}. You can integrate AI explanation, chatbot guidance, or export features here.`);
+    };
+
+    calcSelect.onchange = () => {
+      renderForm();
+      calculate();
+    };
+
+    calcSelect.value = 'fd';
+    renderForm();
+    calculate();
+  </script>
+</body>
+</html>
+
